@@ -22,7 +22,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
 .gallery{padding:16px} .gallery h2,.studio h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:30px;margin:0 0 4px} .eyebrow{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
 .photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
-figure{margin:0} .photo-link{display:block;border-radius:18px;overflow:hidden;position:relative;background:#d7dee8;box-shadow:0 10px 24px rgba(66,82,102,.1)} .photo-link img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .35s ease} .photo-link:hover img{transform:scale(1.02)} .cap{position:absolute;left:10px;right:10px;bottom:10px;padding:10px 12px;background:rgba(18,25,36,.45);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:14px;font-size:14px}
+figure{margin:0;position:relative} .photo-link{display:block;border-radius:18px;overflow:hidden;position:relative;background:#d7dee8;box-shadow:0 10px 24px rgba(66,82,102,.1)} .photo-link img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .35s ease} .photo-link:hover img{transform:scale(1.02)} .cap{position:absolute;left:10px;right:10px;bottom:10px;padding:10px 12px;background:rgba(18,25,36,.45);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:14px;font-size:14px}
 .studio{padding:18px} .note{padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#eef4fb,#e8f0fb);border:1px solid #d8e3f3;color:#4b627d;font-size:14px}
 .section-title{font-weight:700;margin:18px 0 10px} .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .box{padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
@@ -32,7 +32,7 @@ figure{margin:0} .photo-link{display:block;border-radius:18px;overflow:hidden;po
 .foot{text-align:center;color:var(--muted);font-size:13px;padding:18px 0 4px}
 #lightbox[hidden]{display:none} #lightbox{position:fixed;inset:0;background:rgba(10,15,24,.82);backdrop-filter:blur(6px);z-index:50;display:grid;place-items:center;padding:18px} .lb-wrap{position:relative;max-width:min(92vw,1200px);max-height:92vh;width:100%;display:grid;place-items:center} #lb-img{max-width:100%;max-height:86vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.42)} .lb-btn{position:absolute;border:none;border-radius:999px;width:46px;height:46px;background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(8px);cursor:pointer;font-size:22px} #lb-close{top:-6px;right:-6px} #lb-prev{left:8px;top:50%;transform:translateY(-50%)} #lb-next{right:8px;top:50%;transform:translateY(-50%)} #lb-count{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:13px}
 @media (max-width:920px){.grid{grid-template-columns:1fr}}
-@media (max-width:720px){.hero{min-height:420px} .hero .content{min-height:420px} .cols,.photos{grid-template-columns:1fr} h1{font-size:46px} .sub{font-size:16px} }
+@media (max-width:720px){.hero{min-height:420px} .hero .content{min-height:420px} .cols{grid-template-columns:1fr} .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .cap{font-size:11px;padding:6px;left:5px;right:5px;bottom:5px;pointer-events:none} h1{font-size:46px} .sub{font-size:16px} }
 </style>
 </head>
 <body>
@@ -132,7 +132,7 @@ figure{margin:0} .photo-link{display:block;border-radius:18px;overflow:hidden;po
 const DATA = {
   zh: {
     hero: {title:'雪山上的微醺恋人', sub:'35mm 银盐电影胶片 · 日式纯爱 · 冬日雪山', quote:'雪落得很轻，而你笑得很大声。'},
-    labels: {galEyebrow:'Film Stills', galTitle:'冬日四格', studioEyebrow:'Director's Desk', studioTitle:'提示词模拟器', note:'女生动作与男生表情独立选择，共 16 种组合。支持单张、随机四张及完整提示词复制。使用时请同时上传自己的人物参考图。', chooseMoment:'选择动作 / 表情', girlEyebrow:'女生动作', boyEyebrow:'男生表情', btnAll:'全部随机 / 重置', btnRandom:'随机搭配', btnFour:'随机四张模式', pick1:'推荐组合：笑闹情侣', pick2:'推荐组合：小动物关机', pick3:'推荐组合：委屈小哭包', pick4:'推荐组合：不老实的小手', copyBtn:'一键复制完整提示词', foot:'Created for Nyxie · Love Letter inspired winter romance', feedbackCopied:'已复制 ♡', feedbackSelect:'已选中全文，请手动复制。', status:'{n} 种可选组合 · 3:4 · 单张或四张均可', statusEmpty:'请至少各选择一种状态', photoAria:'放大查看照片', close:'关闭', prev:'上一张', next:'下一张'},
+    labels: {galEyebrow:'Film Stills', galTitle:'冬日四格', studioEyebrow:"Director's Desk", studioTitle:'提示词模拟器', note:'女生动作与男生表情独立选择，共 16 种组合。支持单张、随机四张及完整提示词复制。使用时请同时上传自己的人物参考图。', chooseMoment:'选择动作 / 表情', girlEyebrow:'女生动作', boyEyebrow:'男生表情', btnAll:'全部随机 / 重置', btnRandom:'随机搭配', btnFour:'随机四张模式', pick1:'推荐组合：笑闹情侣', pick2:'推荐组合：小动物关机', pick3:'推荐组合：委屈小哭包', pick4:'推荐组合：不老实的小手', copyBtn:'一键复制完整提示词', foot:'Created for Nyxie · Love Letter inspired winter romance', feedbackCopied:'已复制 ♡', feedbackSelect:'已选中全文，请手动复制。', status:'{n} 种可选组合 · 3:4 · 单张或四张均可', statusEmpty:'请至少各选择一种状态', photoAria:'放大查看照片', close:'关闭', prev:'上一张', next:'下一张'},
     girls: [["发疯大笑", "趴在男生背上毫无形象地仰头大笑，眼睛笑得眯起来，嘴巴张开，长发凌乱飞扬，整个人笑得停不下来。"], ["醉酒发呆", "面无表情，眼睛半睁，眼神迷离呆滞，脸颊软软地压在男生肩膀上，嘴唇微微嘟起，像一只快要关机的小动物。"], ["醉酒乱哭", "莫名其妙地委屈起来，眉毛皱起，嘴巴瘪着，眼眶湿润，脸颊通红，紧紧抱住男生的肩颈，一边哭一边撒娇。"], ["调皮戳脸", "一只手搭在男生肩膀上，另一只手伸出食指，轻轻戳压男生的脸颊，使脸颊产生自然的轻微凹陷，自己则一脸认真又迷迷糊糊地盯着他的侧脸。"]],
     boys: [["宠溺忍笑", "嘴角不受控制地微微上扬，侧头看向女生，眼神温柔，努力憋住笑意。"], ["生无可恋", "面无表情地看向前方，眼神略显疲惫，嘴角平直，一副已经放弃跟醉鬼讲道理的样子。"], ["温柔哄人", "微微侧头，眉头轻蹙，眼神柔和而关切，嘴唇略微张开，像是在小声哄背上的女生不要哭。"], ["无奈嫌弃", "微微皱眉，侧过脸看向背上的女生，眉眼间带着无奈与轻微嫌弃，依然稳稳地背着她。"]],
     caps: ['01 · 发疯大笑','02 · 醉酒发呆','03 · 醉酒乱哭','04 · 调皮戳脸'],
@@ -140,7 +140,7 @@ const DATA = {
   },
   en: {
     hero: {title:'Tipsy Lovers on the Snowy Mountain', sub:'35mm silver-halide film · Japanese romance · Winter mountains', quote:'The snow falls softly, and you laugh so loudly.'},
-    labels: {galEyebrow:'Film Stills', galTitle:'Winter Frames', studioEyebrow:'Director's Desk', studioTitle:'Prompt Studio', note:'Choose the girl action and the boy expression independently for 16 combinations. Supports single-image use, random four-image mode, and full prompt copy. Upload your own character reference images when using it.', chooseMoment:'Choose action / expression', girlEyebrow:'Girl action', boyEyebrow:'Boy expression', btnAll:'Reset / Select all', btnRandom:'Random pairing', btnFour:'Random four-image mode', pick1:'Pick: playful lovers', pick2:'Pick: sleepy little animal', pick3:'Pick: teary clingy girl', pick4:'Pick: mischievous finger poke', copyBtn:'Copy full prompt', foot:'Created for Nyxie · Love Letter inspired winter romance', feedbackCopied:'Copied ♡', feedbackSelect:'Selected. Please copy manually.', status:'{n} possible combinations · 3:4 · single image or four-image set', statusEmpty:'Please choose at least one option on each side', photoAria:'Enlarge photo', close:'Close', prev:'Previous', next:'Next'},
+    labels: {galEyebrow:'Film Stills', galTitle:'Winter Frames', studioEyebrow:"Director's Desk", studioTitle:'Prompt Studio', note:'Choose the girl action and the boy expression independently for 16 combinations. Supports single-image use, random four-image mode, and full prompt copy. Upload your own character reference images when using it.', chooseMoment:'Choose action / expression', girlEyebrow:'Girl action', boyEyebrow:'Boy expression', btnAll:'Reset / Select all', btnRandom:'Random pairing', btnFour:'Random four-image mode', pick1:'Pick: playful lovers', pick2:'Pick: sleepy little animal', pick3:'Pick: teary clingy girl', pick4:'Pick: mischievous finger poke', copyBtn:'Copy full prompt', foot:'Created for Nyxie · Love Letter inspired winter romance', feedbackCopied:'Copied ♡', feedbackSelect:'Selected. Please copy manually.', status:'{n} possible combinations · 3:4 · single image or four-image set', statusEmpty:'Please choose at least one option on each side', photoAria:'Enlarge photo', close:'Close', prev:'Previous', next:'Next'},
     girls: [["Laughing wildly", "She throws her head back and laughs without restraint on his back, eyes squeezed shut with laughter, mouth open, long hair windswept and messy."], ["Tipsy blank stare", "She looks blank and half-awake, dazed and unfocused, cheek pressed softly onto his shoulder, lips slightly pouted like a sleepy little animal about to power down."], ["Drunk and crying", "She suddenly becomes teary and aggrieved, brows knitted, lips trembling, eyes wet, cheeks flushed, clutching his shoulders while crying and acting spoiled."], ["Playfully poking his face", "One arm drapes over his shoulder while the other extends a finger to gently poke his cheek, creating a slight indentation, as she stares at his profile with tipsy seriousness."]],
     boys: [["Fondly holding back a smile", "The corners of his lips lift slightly as he turns toward her, eyes gentle, trying not to laugh."], ["Dead inside", "He looks ahead expressionlessly, slightly tired, lips flat, as if he has given up reasoning with a drunken girl."], ["Gently soothing her", "He tilts his head slightly, brows faintly drawn, eyes soft and concerned, lips parted as if quietly comforting her."], ["Helplessly annoyed", "He frowns slightly and glances back at her with mild annoyance and helplessness, still carrying her steadily."]],
     caps: ['01 · Laughing wildly','02 · Tipsy blank stare','03 · Drunk and crying','04 · Playfully poking his face'],
@@ -150,6 +150,7 @@ const DATA = {
 
 const $ = id => document.getElementById(id);
 let lang = 'zh';
+let mode = 'one';
 let gSel = [0,1,2,3];
 let bSel = [0,1,2,3];
 
@@ -170,6 +171,7 @@ function renderOptions(containerId, items, selected) {
 
 function applyLang() {
   const t = DATA[lang];
+  document.documentElement.lang=lang;
   $('langZh').setAttribute('aria-pressed', String(lang==='zh'));
   $('langEn').setAttribute('aria-pressed', String(lang==='en'));
   $('title').textContent = t.hero.title;
@@ -194,51 +196,41 @@ function updatePrompt() {
     return;
   }
   const n = gSel.length * bSel.length;
-  $('status').textContent = t.labels.status.replace('{n}', n);
+  $('status').textContent = t.labels.status.replace('{n}', n) + (mode==='four' ? (lang==='zh'?' · 当前：四张':' · Mode: four images') : (lang==='zh'?' · 当前：单张':' · Mode: single image'));
   const girlIntro = lang==='zh'
     ? `【女生${gSel.length>1?'随机':''}动作与表情】
 
 ${gSel.length>1?'随机选择以下一种状态，不重复也可。':'使用以下动作与表情。'}
 
-` + gSel.map(i => `· ${t.girls[i][0]}：${t.girls[i][1]}`).join('
-
-')
+` + gSel.map(i => `· ${t.girls[i][0]}：${t.girls[i][1]}`).join('\n\n')
     : `[Girl ${gSel.length>1?'random ':''}action and expression]
 
 ${gSel.length>1?'Randomly choose one of the following states.':'Use the following action and expression.'}
 
-` + gSel.map(i => `- ${t.girls[i][0]}: ${t.girls[i][1]}`).join('
-
-');
+` + gSel.map(i => `- ${t.girls[i][0]}: ${t.girls[i][1]}`).join('\n\n');
   const boyIntro = lang==='zh'
     ? `【男生${bSel.length>1?'随机':''}表情】
 
 ${bSel.length>1?'根据女生的状态自然匹配，不刻意耍帅，不看镜头。':'使用以下表情，不刻意耍帅，不看镜头。'}
 
-` + bSel.map(i => `· ${t.boys[i][0]}：${t.boys[i][1]}`).join('
-
-')
+` + bSel.map(i => `· ${t.boys[i][0]}：${t.boys[i][1]}`).join('\n\n')
     : `[Boy ${bSel.length>1?'random ':''}expression]
 
-${bSel.length>1?'Match naturally according to the girl's state; do not make him pose or act cool.':'Use the following expression; do not make him pose or act cool.'}
+${bSel.length>1?"Match naturally according to the girl's state; do not make him pose or act cool.":'Use the following expression; do not make him pose or act cool.'}
 
-` + bSel.map(i => `- ${t.boys[i][0]}: ${t.boys[i][1]}`).join('
-
-');
-  $('out').value = [t.prompt.head, t.prompt.mid, girlIntro, boyIntro, t.prompt.tail].join('
-
-');
+` + bSel.map(i => `- ${t.boys[i][0]}: ${t.boys[i][1]}`).join('\n\n');
+  $('out').value = [mode==='four' ? (lang==='zh'?'随机生成四张独立图片，每张3:4竖构图，不拼图。':'Generate four separate 3:4 images, not a collage.') : (lang==='zh'?'生成一张独立图片。':'Generate one independent image.'), t.prompt.head, t.prompt.mid, girlIntro, boyIntro, t.prompt.tail].join('\n\n');
 }
 
 $('langZh').onclick = () => {lang='zh'; applyLang();};
 $('langEn').onclick = () => {lang='en'; applyLang();};
-$('btnAll').onclick = () => {gSel=[0,1,2,3]; bSel=[0,1,2,3]; applyLang();};
-$('btnRandom').onclick = () => {gSel=[Math.floor(Math.random()*4)]; bSel=[Math.floor(Math.random()*4)]; applyLang();};
-$('btnFour').onclick = () => {gSel=[0,1,2,3]; bSel=[0,1,2,3]; applyLang();};
-$('pick1').onclick = () => {gSel=[0]; bSel=[0]; applyLang();};
-$('pick2').onclick = () => {gSel=[1]; bSel=[1]; applyLang();};
-$('pick3').onclick = () => {gSel=[2]; bSel=[2]; applyLang();};
-$('pick4').onclick = () => {gSel=[3]; bSel=[3]; applyLang();};
+$('btnAll').onclick = () => {mode='one';gSel=[0,1,2,3]; bSel=[0,1,2,3]; applyLang();};
+$('btnRandom').onclick = () => {mode='one';gSel=[Math.floor(Math.random()*4)]; bSel=[Math.floor(Math.random()*4)]; applyLang();};
+$('btnFour').onclick = () => {mode='four';gSel=[0,1,2,3]; bSel=[0,1,2,3]; applyLang();};
+$('pick1').onclick = () => {mode='one';gSel=[0]; bSel=[0]; applyLang();};
+$('pick2').onclick = () => {mode='one';gSel=[1]; bSel=[1]; applyLang();};
+$('pick3').onclick = () => {mode='one';gSel=[2]; bSel=[2]; applyLang();};
+$('pick4').onclick = () => {mode='one';gSel=[3]; bSel=[3]; applyLang();};
 $('copyBtn').onclick = async () => {
   const text = $('out').value;
   try { await navigator.clipboard.writeText(text); $('feedback').textContent = DATA[lang].labels.feedbackCopied; }
