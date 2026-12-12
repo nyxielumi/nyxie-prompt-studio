@@ -57,11 +57,11 @@ figure{margin:0;position:relative} .photo-link{display:block;border-radius:18px;
 .gallery h2,.studio h2{font-size:23px}
 }
 
-</style>
+.topbar{justify-content:space-between;gap:6px;flex-wrap:wrap} .back-gallery{color:#536b82;font:400 12px/1.4 system-ui,sans-serif;text-decoration:none;white-space:nowrap;padding:8px 0;margin-right:auto} .back-gallery:hover,.back-gallery:focus-visible{text-decoration:underline;text-underline-offset:3px} .gallery-return-bottom{text-align:center;margin:18px 0 4px} @media(max-width:480px){.back-gallery{font-size:11px} .language span{display:none} .language button{font-size:12px;padding:5px 8px}}</style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
+  <div class="topbar"><a class="back-gallery" href="gallery.html">← Gallery / 画廊</a>
         <div class="lang" role="group" aria-label="Language switch">
           <button id="langZh" aria-pressed="true">中文</button>
           <button id="langEn" aria-pressed="false">English</button>
@@ -138,7 +138,7 @@ figure{margin:0;position:relative} .photo-link{display:block;border-radius:18px;
     </div>
   </section>
 
-  <div class="foot" id="foot">Created for Nyxie · Love Letter inspired winter romance</div>
+  <div class="gallery-return-bottom"><a class="back-gallery" href="gallery.html">← Gallery / 画廊</a></div><div class="foot" id="foot">Created for Nyxie · Love Letter inspired winter romance</div>
 </div>
 
 <div id="lightbox" hidden>
